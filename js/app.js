@@ -1,117 +1,173 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-  const fullscreenBtn = document.getElementById("fullscreenBtn");
-  const fullscreenLabel = document.getElementById("fullscreenLabel");
-  const beginButton = document.getElementById("beginButton");
-  const beginLabel = document.getElementById("beginLabel");
-  const beginArrow = document.getElementById("beginArrow");
-  const welcomeStatus = document.getElementById("welcomeStatus");
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
 
-  const PROJECT_URL = "https://peterparker765890-star.github.io/roamx-live-city/";
+  const fsBtn = $('fullscreenBtn');
+  const soundBtn = $('soundBtn');
+  const soundStatus = $('soundStatus');
+  const beginBtn = $('beginBtn');
+  const beginText = $('beginText');
+  const ready = $('readyStatus');
 
-  // FULLSCREEN SUPPORT
+  const PROJECT_URL =
+    'https://peterparker765890-star.github.io/roamx-live-city/';
+
+  let audioCtx = null;
+  let master = null;
+  let soundOn = false;
+  let started = false;
+
+  // FULLSCREEN
   async function toggleFullscreen() {
     try {
-      const isFullscreen =
-        document.fullscreenElement ||
-        document.webkitFullscreenElement ||
-        document.msFullscreenElement;
-
-      if (isFullscreen) {
-        if (document.exitFullscreen) {
-          await document.exitFullscreen();
-        } else if (document.webkitExitFullscreen) {
-          document.webkitExitFullscreen();
-        } else if (document.msExitFullscreen) {
-          document.msExitFullscreen();
-        }
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
       } else {
-        const page = document.documentElement;
-
-        if (page.requestFullscreen) {
-          await page.requestFullscreen();
-        } else if (page.webkitRequestFullscreen) {
-          page.webkitRequestFullscreen();
-        } else if (page.msRequestFullscreen) {
-          page.msRequestFullscreen();
-        } else {
-          throw new Error("Fullscreen is not supported by this browser.");
-        }
+        throw new Error('Fullscreen unavailable');
       }
-    } catch (error) {
-      console.error("Fullscreen error:", error);
-      if (welcomeStatus) {
-        welcomeStatus.querySelector("span:last-child").textContent =
-          "FULLSCREEN UNAVAILABLE · USE YOUR BROWSER FULLSCREEN OPTION";
-      }
+    } catch (err) {
+      console.warn(err);
+      ready.querySelector('span').textContent =
+        'USE CHROME FULLSCREEN · PRESS F11';
     }
   }
 
-  function updateFullscreenLabel() {
-    const isFullscreen =
-      document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.msFullscreenElement;
+  fsBtn.addEventListener('click', toggleFullscreen);
 
-    if (!fullscreenLabel) return;
-
-    fullscreenLabel.textContent = isFullscreen ? "EXIT FULL SCREEN" : "FULL SCREEN";
-    fullscreenBtn?.setAttribute(
-      "aria-label",
-      isFullscreen ? "Exit fullscreen" : "Enter fullscreen"
-    );
-  }
-
-  fullscreenBtn?.addEventListener("click", toggleFullscreen);
-
-  document.addEventListener("fullscreenchange", updateFullscreenLabel);
-  document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
-  document.addEventListener("MSFullscreenChange", updateFullscreenLabel);
-
-  // F KEY TO TOGGLE FULLSCREEN
-  document.addEventListener("keydown", (event) => {
-    const target = event.target;
-    const typing =
-      target instanceof HTMLElement &&
-      (target.isContentEditable ||
-        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
-
-    if (typing || event.ctrlKey || event.altKey || event.metaKey) return;
-
-    if (event.key.toLowerCase() === "f") {
-      event.preventDefault();
+  document.addEventListener('keydown', e => {
+    if (
+      e.key.toLowerCase() === 'f' &&
+      !e.ctrlKey &&
+      !e.altKey &&
+      !e.metaKey &&
+      !['INPUT', 'TEXTAREA'].includes(e.target.tagName)
+    ) {
+      e.preventDefault();
       toggleFullscreen();
     }
   });
 
-  // MANUAL WELCOME -> PROJECT LAUNCH
-  let experienceStarted = false;
+  function updateFullscreenButton() {
+    fsBtn.title = document.fullscreenElement
+      ? 'Exit fullscreen'
+      : 'Enter fullscreen';
+  }
 
-  beginButton?.addEventListener("click", () => {
-    if (!experienceStarted) {
-      experienceStarted = true;
+  document.addEventListener(
+    'fullscreenchange',
+    updateFullscreenButton
+  );
 
-      beginLabel.textContent = "OPEN LIVE ROAMX";
-      beginArrow.textContent = "↗";
+  // CINEMATIC AMBIENT SOUND
+  // Audio starts only after the visitor clicks the sound button.
 
-      welcomeStatus.querySelector("span:last-child").textContent =
-        "EXPERIENCE INITIATED · ROAMX IS READY";
+  function startSound() {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
 
-      document.body.classList.add("experience-started");
+    if (!AudioContextClass) {
+      ready.querySelector('span').textContent =
+        'AUDIO NOT SUPPORTED IN THIS BROWSER';
       return;
     }
 
-    window.location.href = PROJECT_URL;
+    audioCtx = audioCtx || new AudioContextClass();
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    if (master) {
+      master.gain.cancelScheduledValues(audioCtx.currentTime);
+      master.gain.setTargetAtTime(
+        0.18,
+        audioCtx.currentTime,
+        1.8
+      );
+    } else {
+      master = audioCtx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(audioCtx.destination);
+
+      const notes = [55, 82.41, 110];
+
+      notes.forEach((hz, i) => {
+        const oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        oscillator.type = i === 1 ? 'triangle' : 'sine';
+        oscillator.frequency.value = hz;
+
+        filter.type = 'lowpass';
+        filter.frequency.value = 260;
+
+        gain.gain.value = [0.17, 0.07, 0.045][i];
+
+        oscillator.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+
+        oscillator.start();
+      });
+
+      master.gain.setTargetAtTime(
+        0.18,
+        audioCtx.currentTime,
+        1.8
+      );
+    }
+
+    soundOn = true;
+    soundStatus.classList.add('on');
+    soundStatus.lastChild.textContent = 'SOUND ON';
+  }
+
+  function stopSound() {
+    if (master && audioCtx) {
+      master.gain.cancelScheduledValues(
+        audioCtx.currentTime
+      );
+
+      master.gain.setTargetAtTime(
+        0.0001,
+        audioCtx.currentTime,
+        0.35
+      );
+    }
+
+    soundOn = false;
+    soundStatus.classList.remove('on');
+    soundStatus.lastChild.textContent = 'SOUND OFF';
+  }
+
+  soundBtn.addEventListener('click', () => {
+    if (soundOn) {
+      stopSound();
+    } else {
+      startSound();
+    }
   });
 
-  // Pause the rolling feature showcase when the browser tab is hidden
-  const marquee = document.getElementById("marqueeTrack");
+  // BEGIN EXPERIENCE
+  beginBtn.addEventListener('click', () => {
+    if (!started) {
+      started = true;
 
-  document.addEventListener("visibilitychange", () => {
-    if (!marquee) return;
-    marquee.style.animationPlayState =
-      document.hidden ? "paused" : "";
+      beginText.textContent = 'OPEN LIVE ROAMX';
+
+      ready.querySelector('span').textContent =
+        'WELCOME EXPERIENCE INITIATED · READY TO EXPLORE';
+
+      beginBtn.classList.add('activated');
+      return;
+    }
+
+    window.open(PROJECT_URL, '_blank', 'noopener');
   });
 
-  updateFullscreenLabel();
+  // ROAMX remains in floating welcome mode.
+  // No autoplay, automatic navigation, or forced transitions.
 });
