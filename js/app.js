@@ -1,15 +1,17 @@
 
-/* =========================================================
-   ROAMX EXHIBITION EXPERIENCE
+/* ============================================================
+   ROAMX GOLD PREMIUM EXHIBITION EXPERIENCE
    NSITE 2K26
    INTERACTIVE PRESENTATION ENGINE
-   ========================================================= */
+   Designed & Developed by Sabarish P
+   ============================================================ */
 
 "use strict";
 
-/* =========================================================
+
+/* ============================================================
    DOM ELEMENTS
-   ========================================================= */
+   ============================================================ */
 
 const screens = [
     document.getElementById("developerScreen"),
@@ -32,31 +34,35 @@ const currentSlideDisplay = document.getElementById("currentSlide");
 const particlesContainer = document.getElementById("particles");
 const systemStatus = document.getElementById("systemStatus");
 
+const totalSlides = screens.length;
 
-/* =========================================================
+
+/* ============================================================
    PRESENTATION STATE
-   ========================================================= */
+   ============================================================ */
 
 let currentSlide = -1;
 let presentationActive = false;
+let resizeTimeout = null;
 
-const totalSlides = screens.length;
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
-const prefersReducedMotion =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-
-/* =========================================================
-   PARTICLE GENERATOR
-   ========================================================= */
+/* ============================================================
+   GOLD PARTICLE ENGINE
+   ============================================================ */
 
 function createParticles() {
 
     if (!particlesContainer) return;
 
-    const particleCount = window.innerWidth < 600 ? 18 : 45;
-
     particlesContainer.innerHTML = "";
+
+    if (prefersReducedMotion) return;
+
+    const particleCount = window.innerWidth < 600 ? 18 : 45;
 
     for (let i = 0; i < particleCount; i++) {
 
@@ -65,12 +71,12 @@ function createParticles() {
         particle.className = "particle";
 
         const position = Math.random() * 100;
-        const duration = 9 + Math.random() * 15;
-        const delay = Math.random() * 15;
-        const size = 1 + Math.random() * 3;
+        const duration = 10 + Math.random() * 18;
+        const delay = Math.random() * 18;
+        const size = 1 + Math.random() * 2.5;
 
         particle.style.left = `${position}%`;
-        particle.style.bottom = `${Math.random() * -30}%`;
+        particle.style.bottom = `${Math.random() * -100}%`;
 
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
@@ -86,15 +92,39 @@ function createParticles() {
         );
 
         particlesContainer.appendChild(particle);
-
     }
-
 }
 
 
-/* =========================================================
+/* ============================================================
+   SYSTEM STATUS
+   ============================================================ */
+
+function updateSystemStatus(message) {
+
+    if (!systemStatus) return;
+
+    const dot = systemStatus.querySelector(".status-dot");
+
+    systemStatus.textContent = "";
+
+    if (dot) {
+        systemStatus.appendChild(dot);
+    } else {
+        const newDot = document.createElement("span");
+        newDot.className = "status-dot";
+        systemStatus.appendChild(newDot);
+    }
+
+    systemStatus.appendChild(
+        document.createTextNode(message)
+    );
+}
+
+
+/* ============================================================
    SCREEN MANAGEMENT
-   ========================================================= */
+   ============================================================ */
 
 function hideAllScreens() {
 
@@ -104,7 +134,6 @@ function hideAllScreens() {
         screen.classList.remove("leaving");
 
     });
-
 }
 
 
@@ -123,14 +152,13 @@ function showWaitingScreen() {
 
     updateSlideCounter();
 
+    updateNavigationButtons();
 }
 
 
 function showSlide(index) {
 
-    if (index < 0 || index >= totalSlides) {
-        return;
-    }
+    if (index < 0 || index >= totalSlides) return;
 
     hideAllScreens();
 
@@ -152,16 +180,15 @@ function showSlide(index) {
 }
 
 
-/* =========================================================
+/* ============================================================
    PRESENTATION NAVIGATION
-   ========================================================= */
+   ============================================================ */
 
 function startPresentation() {
 
     if (presentationActive) return;
 
     showSlide(0);
-
 }
 
 
@@ -174,7 +201,6 @@ function nextSlide() {
         showSlide(currentSlide + 1);
 
     }
-
 }
 
 
@@ -187,13 +213,12 @@ function previousSlide() {
         showSlide(currentSlide - 1);
 
     }
-
 }
 
 
-/* =========================================================
+/* ============================================================
    RETURN TO WAITING MODE
-   ========================================================= */
+   ============================================================ */
 
 function returnToWaiting() {
 
@@ -202,85 +227,43 @@ function returnToWaiting() {
 }
 
 
-/* =========================================================
+/* ============================================================
    NAVIGATION BUTTON STATES
-   ========================================================= */
+   ============================================================ */
 
 function updateNavigationButtons() {
+
+    if (!backButton || !nextButton) return;
 
     backButton.disabled = currentSlide <= 0;
 
     nextButton.disabled = currentSlide >= totalSlides - 1;
 
-    if (currentSlide === totalSlides - 1) {
-
-        nextButton.textContent = "FINISHED";
-
-    } else {
-
-        nextButton.textContent = "NEXT →";
-
-    }
-
+    nextButton.textContent =
+        currentSlide === totalSlides - 1
+            ? "FINISHED"
+            : "NEXT →";
 }
 
 
-/* =========================================================
+/* ============================================================
    SLIDE COUNTER
-   ========================================================= */
+   ============================================================ */
 
 function updateSlideCounter() {
 
-    if (currentSlide === -1) {
+    if (!currentSlideDisplay) return;
 
-        currentSlideDisplay.textContent = "00";
-
-    } else {
-
-        currentSlideDisplay.textContent =
-            String(currentSlide + 1).padStart(2, "0");
-
-    }
-
+    currentSlideDisplay.textContent =
+        currentSlide === -1
+            ? "00"
+            : String(currentSlide + 1).padStart(2, "0");
 }
 
 
-/* =========================================================
-   SYSTEM STATUS
-   ========================================================= */
-
-function updateSystemStatus(message) {
-
-    if (!systemStatus) return;
-
-    const dot = systemStatus.querySelector(".status-dot");
-
-    systemStatus.innerHTML = "";
-
-    if (dot) {
-
-        systemStatus.appendChild(dot);
-
-    } else {
-
-        const newDot = document.createElement("span");
-
-        newDot.className = "status-dot";
-
-        systemStatus.appendChild(newDot);
-
-    }
-
-    systemStatus.appendChild(
-        document.createTextNode(message)
-    );
-
-}
-
-
-/* =========================================================
-   FULLSCREEN MODE
-   ========================================================= */
+/* ============================================================
+   FULLSCREEN ENGINE
+   ============================================================ */
 
 async function toggleFullscreen() {
 
@@ -290,13 +273,9 @@ async function toggleFullscreen() {
 
             await document.documentElement.requestFullscreen();
 
-            fullscreenButton.textContent = "⛶";
-
         } else {
 
             await document.exitFullscreen();
-
-            fullscreenButton.textContent = "⛶";
 
         }
 
@@ -308,25 +287,32 @@ async function toggleFullscreen() {
         );
 
     }
-
 }
 
 
-/* =========================================================
-   FULLSCREEN STATE LISTENER
-   ========================================================= */
+function updateFullscreenButton() {
 
-document.addEventListener("fullscreenchange", () => {
+    if (!fullscreenButton) return;
 
     fullscreenButton.textContent =
         document.fullscreenElement ? "⛶" : "⛶";
 
-});
+    fullscreenButton.title =
+        document.fullscreenElement
+            ? "Exit fullscreen"
+            : "Enter fullscreen";
+}
 
 
-/* =========================================================
-   EVENT LISTENERS
-   ========================================================= */
+document.addEventListener(
+    "fullscreenchange",
+    updateFullscreenButton
+);
+
+
+/* ============================================================
+   BUTTON EVENT LISTENERS
+   ============================================================ */
 
 startButton.addEventListener(
     "click",
@@ -358,13 +344,18 @@ fullscreenButton.addEventListener(
 );
 
 
-/* =========================================================
+/* ============================================================
    KEYBOARD CONTROLS
-   ========================================================= */
+   ============================================================ */
 
 document.addEventListener("keydown", event => {
 
-    if (event.target.closest("input, textarea, select")) {
+    const target = event.target;
+
+    if (
+        target &&
+        target.closest("input, textarea, select, button, a")
+    ) {
         return;
     }
 
@@ -386,15 +377,22 @@ document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
 
-        if (presentationActive && !document.fullscreenElement) {
+        if (document.fullscreenElement) {
+            return;
+        }
 
+        if (presentationActive) {
             returnToWaiting();
-
         }
 
     }
 
-    if (event.key.toLowerCase() === "f") {
+    if (
+        event.key.toLowerCase() === "f" &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !event.metaKey
+    ) {
 
         toggleFullscreen();
 
@@ -403,9 +401,26 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* =========================================================
-   PREVENT UNINTENDED BROWSER NAVIGATION
-   ========================================================= */
+/* ============================================================
+   RESPONSIVE PARTICLE REGENERATION
+   ============================================================ */
+
+window.addEventListener("resize", () => {
+
+    clearTimeout(resizeTimeout);
+
+    resizeTimeout = setTimeout(() => {
+
+        createParticles();
+
+    }, 250);
+
+});
+
+
+/* ============================================================
+   PREVENT ACCIDENTAL BROWSER NAVIGATION
+   ============================================================ */
 
 document.addEventListener("keydown", event => {
 
@@ -421,9 +436,9 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* =========================================================
+/* ============================================================
    INITIALIZATION
-   ========================================================= */
+   ============================================================ */
 
 function initializeExhibition() {
 
@@ -431,47 +446,54 @@ function initializeExhibition() {
 
     showWaitingScreen();
 
+    updateFullscreenButton();
+
+    console.clear();
+
     console.log(
-        "%c ROAMX EXHIBITION EXPERIENCE ",
-        "background:#0c4029;color:#9affc5;font-size:16px;font-weight:bold;padding:10px;"
+        "%c ROAMX GOLD PREMIUM ",
+        "background:#080808;color:#e8c96a;font-size:20px;font-weight:bold;padding:12px;border:1px solid #d4af37;"
     );
 
     console.log(
-        "NSITE 2K26 | Designed & Developed by Sabarish P"
+        "%c NSITE 2K26 | SCIENCE TALENT SEARCH ",
+        "color:#d4af37;font-size:12px;font-weight:bold;"
     );
 
     console.log(
-        "System ready. Waiting for presentation command."
+        "%c Designed & Developed by Sabarish P ",
+        "color:#aaa;font-size:11px;"
+    );
+
+    console.log(
+        "ROAMX exhibition system initialized successfully."
+    );
+
+    console.log(
+        "Waiting for the presentation command..."
     );
 
 }
 
 
-/* =========================================================
-   RESPONSIVE PARTICLE REGENERATION
-   ========================================================= */
-
-let resizeTimeout;
-
-window.addEventListener("resize", () => {
-
-    clearTimeout(resizeTimeout);
-
-    resizeTimeout = setTimeout(() => {
-
-        createParticles();
-
-    }, 250);
-
-});
-
-
-/* =========================================================
+/* ============================================================
    START SYSTEM
-   ========================================================= */
+   ============================================================ */
 
-document.addEventListener("DOMContentLoaded", () => {
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeExhibition
+    );
+
+} else {
 
     initializeExhibition();
 
-});
+}
+
+
+/* ============================================================
+   END OF ROAMX GOLD PREMIUM ENGINE
+   ============================================================ */
