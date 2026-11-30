@@ -4,298 +4,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090c">
+    <meta name="description" content="ROAMX — A smarter vision for sustainable communities. Designed and developed by Sabarish P.">
+    <title>ROAMX | Gold Premium Experience</title>
 
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="ROAMX Gold Premium Exhibition Experience | NSITE 2K26">
-
-    <title>ROAMX | NSITE 2K26 Exhibition</title>
-
-    <!-- Premium typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
 
-    <!-- BACKGROUND -->
-    <div class="background-layer"></div>
-    <div class="golden-atmosphere"></div>
-    <div class="grid-overlay"></div>
+    <!-- AMBIENT BACKGROUND -->
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+        <div class="ambient-grid"></div>
+        <div class="ambient-orbit orbit-one"></div>
+        <div class="ambient-orbit orbit-two"></div>
+    </div>
 
-    <!-- PARTICLES -->
-    <div id="particles"></div>
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a class="brand" href="#welcome" aria-label="ROAMX home">
+            <span class="brand-symbol">R</span>
+            <span class="brand-name">ROAMX</span>
+            <span class="brand-edition">GOLD EDITION</span>
+        </a>
 
-    <!-- WAITING SCREEN -->
-    <section class="screen waiting-screen active" id="waitingScreen">
+        <div class="topbar-center">
+            <span class="live-indicator"></span>
+            <span>NSITE 2K26 · SCIENCE TALENT SEARCH</span>
+        </div>
 
-        <header class="top-header">
-
-            <a href="#" class="brand">
-                <span class="brand-symbol">R</span>
-
-                <span class="brand-text">
-                    <strong>ROAMX</strong>
-                    <small>INTELLIGENCE PLATFORM</small>
-                </span>
-            </a>
-
-            <div class="event-label">
-                <span class="live-indicator"></span>
-                NSITE 2K26
-                <span class="event-divider"></span>
-                SCIENCE TALENT SEARCH
-            </div>
-
-            <div class="header-status">
-                <span class="status-dot"></span>
-                EXHIBITION MODE
-            </div>
-
-        </header>
+        <div class="topbar-right">
+            <span class="edition-label">PRESENTATION EXPERIENCE</span>
+            <span class="topbar-divider"></span>
+            <span class="year-label">2026</span>
+        </div>
+    </header>
 
 
-        <!-- MAIN HERO -->
-        <main class="hero-container">
+    <!-- PRESENTATION VIEWPORT -->
+    <main class="presentation" id="presentation">
 
-            <div class="hero-content">
+        <!-- SCREEN 01: WELCOME -->
+        <section class="screen active" id="welcome" data-screen="0">
 
-                <div class="eyebrow">
-                    <span></span>
-                    WELCOME TO THE FUTURE OF SUSTAINABLE COMMUNITIES
-                    <span></span>
-                </div>
+            <div class="welcome-layout">
 
-                <!-- Floating emblem -->
-                <div class="emblem-container">
+                <div class="welcome-content">
 
-                    <div class="orbit orbit-one"></div>
-                    <div class="orbit orbit-two"></div>
-                    <div class="orbit orbit-three"></div>
-
-                    <div class="emblem-glow"></div>
-
-                    <div class="main-emblem">
-                        <span>R</span>
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        <span>WELCOME TO THE ROAMX EXPERIENCE</span>
                     </div>
 
-                    <div class="orbit-point point-one"></div>
-                    <div class="orbit-point point-two"></div>
-                    <div class="orbit-point point-three"></div>
+                    <h1 class="hero-title">
+                        A smarter world
+                        <span>begins with</span>
+                        <span class="gold-text">better communities.</span>
+                    </h1>
 
-                </div>
-
-                <h1 class="hero-title">
-                    <span class="title-small">DISCOVER</span>
-
-                    <span class="title-main">ROAMX</span>
-
-                    <span class="title-sub">
-                        REIMAGINING SUSTAINABLE LIVING
-                    </span>
-                </h1>
-
-                <p class="hero-description">
-                    An intelligent platform connecting communities,
-                    environmental awareness, public services and
-                    sustainable development.
-                </p>
-
-
-                <!-- SDG BADGE -->
-                <div class="sdg-badge">
-                    <span class="sdg-number">11</span>
-
-                    <span class="sdg-description">
-                        SUSTAINABLE CITIES
-                        <strong>& COMMUNITIES</strong>
-                    </span>
-                </div>
-
-
-                <!-- START -->
-                <button class="gold-button" id="startPresentation">
-
-                    <span>BEGIN THE EXPERIENCE</span>
-
-                    <span class="button-arrow">↗</span>
-
-                </button>
-
-                <div class="hero-hint">
-                    <span class="hint-line"></span>
-                    AN INTERACTIVE PROJECT PRESENTATION
-                    <span class="hint-line"></span>
-                </div>
-
-            </div>
-
-
-            <!-- RIGHT SIDE INFORMATION -->
-            <aside class="hero-side-info">
-
-                <div class="side-info-card">
-
-                    <span class="side-index">01 / VISION</span>
-
-                    <h3>Beyond<br>Boundaries.</h3>
-
-                    <p>
-                        Technology with a purpose.
-                        Innovation for communities.
+                    <p class="hero-description">
+                        An integrated digital platform exploring sustainable
+                        communities, environmental awareness, public safety
+                        and rural intelligence.
                     </p>
 
+                    <div class="hero-tags">
+                        <span>SDG 11</span>
+                        <span class="tag-separator">/</span>
+                        <span>SUSTAINABLE CITIES</span>
+                        <span class="tag-separator">/</span>
+                        <span>INDIA 2047</span>
+                    </div>
+
+                    <div class="welcome-actions">
+                        <button class="primary-button" id="startPresentation">
+                            <span>ENTER EXPERIENCE</span>
+                            <span class="button-arrow">↗</span>
+                        </button>
+
+                        <span class="welcome-hint">
+                            <span class="hint-dot"></span>
+                            READY WHEN YOU ARE
+                        </span>
+                    </div>
+
                 </div>
 
-                <div class="side-info-bottom">
-                    <span>DESIGNED FOR TOMORROW</span>
-                    <span class="gold-line"></span>
+                <div class="welcome-visual">
+
+                    <div class="visual-orbit orbit-large"></div>
+                    <div class="visual-orbit orbit-medium"></div>
+                    <div class="visual-orbit orbit-small"></div>
+
+                    <div class="floating-particle particle-one"></div>
+                    <div class="floating-particle particle-two"></div>
+                    <div class="floating-particle particle-three"></div>
+                    <div class="floating-particle particle-four"></div>
+
+                    <div class="central-emblem">
+                        <div class="emblem-ring ring-outer"></div>
+                        <div class="emblem-ring ring-inner"></div>
+                        <div class="emblem-core">
+                            <span class="emblem-letter">R</span>
+                        </div>
+                        <span class="emblem-caption">ROAMX</span>
+                    </div>
+
+                    <div class="floating-card card-top">
+                        <span class="mini-card-icon">✦</span>
+                        <div>
+                            <strong>SMARTER CITIES</strong>
+                            <small>Connected communities</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-bottom">
+                        <span class="mini-card-icon">◎</span>
+                        <div>
+                            <strong>BETTER TOMORROW</strong>
+                            <small>Built around sustainability</small>
+                        </div>
+                    </div>
+
+                    <div class="visual-coordinate">
+                        <span>ROAMX SYSTEM</span>
+                        <span>COORDINATING IDEAS · 2026</span>
+                    </div>
+
                 </div>
 
-            </aside>
-
-        </main>
-
-
-        <!-- FEATURE ROLLING SHOWCASE -->
-        <section class="feature-showcase">
-
-            <div class="showcase-heading">
-                <span>EXPLORE THE ECOSYSTEM</span>
-
-                <span class="showcase-subtitle">
-                    ONE PLATFORM · MULTIPLE POSSIBILITIES
-                </span>
             </div>
 
-            <div class="feature-marquee">
+            <div class="welcome-bottom">
+                <span>DESIGNED FOR A SUSTAINABLE TOMORROW</span>
+                <span class="bottom-center-line"></span>
+                <span>SCROLL-FREE PRESENTATION EXPERIENCE</span>
+            </div>
 
-                <div class="feature-track">
+        </section>
 
-                    <!-- FIRST SET -->
-                    <article class="feature-card">
-                        <span class="feature-number">01</span>
-                        <span class="feature-icon">⌖</span>
-                        <div>
-                            <h3>LIVE MAP</h3>
-                            <p>Navigation & Public Services</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
+
+        <!-- SCREEN 02: INTRODUCTION -->
+        <section class="screen" id="introduction" data-screen="1">
+
+            <div class="section-heading">
+                <span class="section-index">01 / INTRODUCTION</span>
+                <span class="section-overline">THE IDEA BEHIND ROAMX</span>
+            </div>
+
+            <div class="intro-layout">
+
+                <div class="intro-main">
+                    <p class="gold-kicker">MORE THAN A DIGITAL PLATFORM</p>
+
+                    <h2>
+                        Connecting information.
+                        <span class="gold-text">Empowering communities.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        ROAMX is an online platform designed to bring
+                        important community-focused information and
+                        practical awareness tools into one accessible
+                        digital experience.
+                    </p>
+
+                    <div class="intro-highlight">
+                        <span class="highlight-symbol">✦</span>
+                        <p>
+                            Our vision is to make useful information
+                            easier to access, understand and act upon.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="intro-side">
+                    <div class="stat-panel">
+                        <span class="stat-number">11</span>
+                        <span class="stat-title">UNITED NATIONS SDG</span>
+                        <span class="stat-caption">Sustainable Cities and Communities</span>
+                    </div>
+
+                    <div class="stat-panel">
+                        <span class="stat-number">2047</span>
+                        <span class="stat-title">VISION FOR INDIA</span>
+                        <span class="stat-caption">A sustainable and developed future</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 03: THE CHALLENGE -->
+        <section class="screen" id="challenge" data-screen="2">
+
+            <div class="section-heading">
+                <span class="section-index">02 / THE CHALLENGE</span>
+                <span class="section-overline">WHY THIS MATTERS</span>
+            </div>
+
+            <div class="challenge-content">
+
+                <div class="challenge-title">
+                    <p class="gold-kicker">THE PROBLEM WE ADDRESS</p>
+                    <h2>
+                        Important information.
+                        <span class="gold-text">Disconnected experiences.</span>
+                    </h2>
+                    <p class="section-description">
+                        Communities need accessible information about
+                        their surroundings, environmental conditions,
+                        safety and local development.
+                    </p>
+                </div>
+
+                <div class="challenge-grid">
+
+                    <article class="challenge-card">
+                        <span class="card-number">01</span>
+                        <span class="challenge-icon">⌖</span>
+                        <h3>Local Awareness</h3>
+                        <p>Finding relevant community information and nearby services.</p>
                     </article>
 
-                    <article class="feature-card">
-                        <span class="feature-number">02</span>
-                        <span class="feature-icon">◉</span>
-                        <div>
-                            <h3>ROAMX AIR</h3>
-                            <p>Environmental Intelligence</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
+                    <article class="challenge-card">
+                        <span class="card-number">02</span>
+                        <span class="challenge-icon">◈</span>
+                        <h3>Environmental Insight</h3>
+                        <p>Understanding weather, air quality and environmental conditions.</p>
                     </article>
 
-                    <article class="feature-card">
-                        <span class="feature-number">03</span>
-                        <span class="feature-icon">⌁</span>
-                        <div>
-                            <h3>WORLD WATCH</h3>
-                            <p>SDG News & Awareness</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
+                    <article class="challenge-card">
+                        <span class="card-number">03</span>
+                        <span class="challenge-icon">✧</span>
+                        <h3>Public Safety</h3>
+                        <p>Making essential safety information easier to access.</p>
                     </article>
 
-                    <article class="feature-card">
-                        <span class="feature-number">04</span>
-                        <span class="feature-icon">◇</span>
-                        <div>
-                            <h3>SAFETY CENTRE</h3>
-                            <p>Emergency & Resilience</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">05</span>
-                        <span class="feature-icon">⌘</span>
-                        <div>
-                            <h3>VILLAGE INTELLIGENCE</h3>
-                            <p>Community Solutions</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">06</span>
-                        <span class="feature-icon">✧</span>
-                        <div>
-                            <h3>POLLUTION MONITOR</h3>
-                            <p>Environmental Awareness</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-
-                    <!-- DUPLICATE SET FOR SEAMLESS LOOP -->
-                    <article class="feature-card">
-                        <span class="feature-number">01</span>
-                        <span class="feature-icon">⌖</span>
-                        <div>
-                            <h3>LIVE MAP</h3>
-                            <p>Navigation & Public Services</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">02</span>
-                        <span class="feature-icon">◉</span>
-                        <div>
-                            <h3>ROAMX AIR</h3>
-                            <p>Environmental Intelligence</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">03</span>
-                        <span class="feature-icon">⌁</span>
-                        <div>
-                            <h3>WORLD WATCH</h3>
-                            <p>SDG News & Awareness</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">04</span>
-                        <span class="feature-icon">◇</span>
-                        <div>
-                            <h3>SAFETY CENTRE</h3>
-                            <p>Emergency & Resilience</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">05</span>
-                        <span class="feature-icon">⌘</span>
-                        <div>
-                            <h3>VILLAGE INTELLIGENCE</h3>
-                            <p>Community Solutions</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
-                    </article>
-
-                    <article class="feature-card">
-                        <span class="feature-number">06</span>
-                        <span class="feature-icon">✧</span>
-                        <div>
-                            <h3>POLLUTION MONITOR</h3>
-                            <p>Environmental Awareness</p>
-                        </div>
-                        <span class="feature-arrow">↗</span>
+                    <article class="challenge-card">
+                        <span class="card-number">04</span>
+                        <span class="challenge-icon">⌘</span>
+                        <h3>Rural Intelligence</h3>
+                        <p>Collecting local observations and exploring community solutions.</p>
                     </article>
 
                 </div>
@@ -305,270 +264,378 @@
         </section>
 
 
-        <!-- FOOTER -->
-        <footer class="waiting-footer">
+        <!-- SCREEN 04: OUR SOLUTION -->
+        <section class="screen" id="solution" data-screen="3">
 
-            <div>
-                <span class="footer-gold">ROAMX</span>
-                <span>DESIGNED & DEVELOPED BY SABARISH P</span>
+            <div class="section-heading">
+                <span class="section-index">03 / OUR SOLUTION</span>
+                <span class="section-overline">INTRODUCING ROAMX</span>
             </div>
 
-            <div>B.TECH INFORMATION TECHNOLOGY · 2026</div>
+            <div class="solution-layout">
 
-            <div>NSITE 2K26 · INDIA</div>
+                <div class="solution-copy">
+                    <p class="gold-kicker">ONE PLATFORM · MULTIPLE PERSPECTIVES</p>
 
-        </footer>
+                    <h2>
+                        Introducing
+                        <span class="gold-text">ROAMX.</span>
+                    </h2>
 
-    </section>
+                    <p class="section-description">
+                        A unified digital experience that combines
+                        location awareness, environmental information,
+                        safety resources, community intelligence and
+                        sustainability-focused news.
+                    </p>
 
-
-
-    <!-- PRESENTATION SLIDE 1 -->
-    <section class="screen presentation-screen" id="developerScreen">
-
-        <div class="slide-content">
-
-            <span class="slide-eyebrow">THE CREATOR BEHIND THE VISION</span>
-
-            <h1>Meet the <span>Developer.</span></h1>
-
-            <div class="developer-card">
-
-                <div class="developer-monogram">SP</div>
-
-                <div>
-                    <h2>SABARISH P</h2>
-                    <p>B.TECH · INFORMATION TECHNOLOGY</p>
-                    <p>NEHRU INSTITUTE OF TECHNOLOGY</p>
+                    <div class="solution-points">
+                        <div><span>✦</span> Information in one accessible platform</div>
+                        <div><span>✦</span> Interactive and practical digital tools</div>
+                        <div><span>✦</span> Community-focused problem awareness</div>
+                    </div>
                 </div>
 
-            </div>
+                <div class="solution-visual">
+                    <div class="solution-circle circle-one"></div>
+                    <div class="solution-circle circle-two"></div>
+                    <div class="solution-circle circle-three"></div>
 
-            <p class="slide-description">
-                An initiative driven by technology, innovation
-                and the vision of building sustainable communities.
-            </p>
+                    <div class="solution-core">
+                        <span>R</span>
+                        <small>ROAMX</small>
+                    </div>
 
-        </div>
-
-    </section>
-
-
-
-    <!-- PRESENTATION SLIDE 2 -->
-    <section class="screen presentation-screen" id="visionScreen">
-
-        <div class="slide-content">
-
-            <span class="slide-eyebrow">THE VISION</span>
-
-            <h1>Building a <span>Better Tomorrow.</span></h1>
-
-            <p class="slide-description">
-                ROAMX is an integrated digital platform designed
-                to support sustainable communities through
-                environmental intelligence, public information
-                and community-driven solutions.
-            </p>
-
-            <div class="vision-grid">
-
-                <div class="vision-card">
-                    <span>01</span>
-                    <h3>CONNECT</h3>
-                    <p>Connecting people with useful information.</p>
-                </div>
-
-                <div class="vision-card">
-                    <span>02</span>
-                    <h3>UNDERSTAND</h3>
-                    <p>Making environmental information accessible.</p>
-                </div>
-
-                <div class="vision-card">
-                    <span>03</span>
-                    <h3>EMPOWER</h3>
-                    <p>Encouraging sustainable community action.</p>
+                    <div class="solution-node node-one">MAPS</div>
+                    <div class="solution-node node-two">AIR</div>
+                    <div class="solution-node node-three">SAFETY</div>
+                    <div class="solution-node node-four">COMMUNITY</div>
                 </div>
 
             </div>
 
-            <div class="sdg-footer">
-                SDG 11 · SUSTAINABLE CITIES AND COMMUNITIES
+        </section>
+
+
+        <!-- SCREEN 05: FEATURES -->
+        <section class="screen" id="features" data-screen="4">
+
+            <div class="section-heading">
+                <span class="section-index">04 / PLATFORM CAPABILITIES</span>
+                <span class="section-overline">EXPLORE THE ECOSYSTEM</span>
             </div>
 
-        </div>
+            <div class="features-content">
 
-    </section>
-
-
-
-    <!-- PRESENTATION SLIDE 3 -->
-    <section class="screen presentation-screen" id="featuresScreen">
-
-        <div class="slide-content">
-
-            <span class="slide-eyebrow">THE ECOSYSTEM</span>
-
-            <h1>One Platform. <span>Many Solutions.</span></h1>
-
-            <div class="presentation-feature-grid">
-
-                <div class="presentation-feature">
-                    <span>⌖</span>
-                    <h3>LIVE MAP & NAVIGATION</h3>
-                    <p>Location-aware mapping and public services.</p>
+                <div class="features-heading">
+                    <p class="gold-kicker">THE ROAMX ECOSYSTEM</p>
+                    <h2>
+                        Six perspectives.
+                        <span class="gold-text">One connected vision.</span>
+                    </h2>
                 </div>
 
-                <div class="presentation-feature">
-                    <span>◉</span>
-                    <h3>ROAMX AIR</h3>
-                    <p>Weather and environmental intelligence.</p>
+                <div class="features-grid">
+
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <span class="feature-icon">⌖</span>
+                        <h3>Live Map & Navigation</h3>
+                        <p>Explore location-based information, nearby services and simulation mode.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <span class="feature-icon">◉</span>
+                        <h3>ROAMX AIR</h3>
+                        <p>Explore weather, rainfall, air quality and environmental precautions.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <span class="feature-icon">⌁</span>
+                        <h3>World Watch</h3>
+                        <p>Discover sustainability-focused news and relevant global developments.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">04</span>
+                        <span class="feature-icon">✧</span>
+                        <h3>Safety Centre</h3>
+                        <p>Access essential emergency information and safety resources.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">05</span>
+                        <span class="feature-icon">◇</span>
+                        <h3>Village Intelligence</h3>
+                        <p>Record community surveys, findings and possible local solutions.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">06</span>
+                        <span class="feature-icon">◎</span>
+                        <h3>Pollution Awareness</h3>
+                        <p>Explore pollution-related awareness and environmental information.</p>
+                    </article>
+
                 </div>
-
-                <div class="presentation-feature">
-                    <span>⌁</span>
-                    <h3>WORLD WATCH</h3>
-                    <p>SDG-focused news and awareness.</p>
-                </div>
-
-                <div class="presentation-feature">
-                    <span>◇</span>
-                    <h3>SAFETY CENTRE</h3>
-                    <p>Emergency information and preparedness.</p>
-                </div>
-
-                <div class="presentation-feature">
-                    <span>⌘</span>
-                    <h3>VILLAGE INTELLIGENCE</h3>
-                    <p>Community surveys and local solutions.</p>
-                </div>
-
-                <div class="presentation-feature">
-                    <span>✧</span>
-                    <h3>POLLUTION MONITOR</h3>
-                    <p>Environmental monitoring and awareness.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- PRESENTATION SLIDE 4 -->
-    <section class="screen presentation-screen" id="exploreScreen">
-
-        <div class="slide-content">
-
-            <span class="slide-eyebrow">EXPERIENCE THE PLATFORM</span>
-
-            <h1>Explore <span>ROAMX.</span></h1>
-
-            <p class="slide-description">
-                Discover the platform, explore its modules
-                and experience how technology can contribute
-                to sustainable communities.
-            </p>
-
-            <div class="explore-panel">
-
-                <div class="explore-logo">R</div>
-
-                <h2>YOUR CITY. YOUR COMMUNITY. YOUR FUTURE.</h2>
-
-                <a
-                    href="https://peterparker765890-star.github.io/roamx-live-city/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="gold-button explore-button"
-                >
-                    EXPLORE THE LIVE PLATFORM ↗
-                </a>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
+        <!-- SCREEN 06: TECHNOLOGY & RESPONSIBILITY -->
+        <section class="screen" id="technology" data-screen="5">
 
-    <!-- PRESENTATION SLIDE 5 -->
-    <section class="screen presentation-screen" id="thankyouScreen">
-
-        <div class="slide-content thankyou-content">
-
-            <span class="slide-eyebrow">THE FUTURE STARTS WITH US</span>
-
-            <div class="thankyou-emblem">R</div>
-
-            <h1>Thank <span>You.</span></h1>
-
-            <p class="slide-description">
-                Thank you for exploring ROAMX.
-                Together, let's move towards smarter,
-                safer and more sustainable communities.
-            </p>
-
-            <div class="thankyou-credit">
-                ROAMX · DESIGNED & DEVELOPED BY SABARISH P
+            <div class="section-heading">
+                <span class="section-index">05 / TECHNOLOGY & RESPONSIBILITY</span>
+                <span class="section-overline">BUILT WITH PURPOSE</span>
             </div>
 
-        </div>
+            <div class="technology-layout">
 
-    </section>
+                <div class="technology-main">
+                    <p class="gold-kicker">A PRACTICAL DIGITAL APPROACH</p>
+                    <h2>
+                        Technology with
+                        <span class="gold-text">a human purpose.</span>
+                    </h2>
 
+                    <p class="section-description">
+                        ROAMX combines web technologies and external
+                        information sources to create an interactive
+                        platform for community awareness.
+                    </p>
+                </div>
+
+                <div class="technology-panels">
+
+                    <div class="technology-panel">
+                        <span class="technology-icon">⌘</span>
+                        <div>
+                            <h3>Connected Information</h3>
+                            <p>Location-aware experiences and external data integrations.</p>
+                        </div>
+                    </div>
+
+                    <div class="technology-panel">
+                        <span class="technology-icon">◈</span>
+                        <div>
+                            <h3>Accessible Experience</h3>
+                            <p>Organised digital information through a unified interface.</p>
+                        </div>
+                    </div>
+
+                    <div class="technology-panel">
+                        <span class="technology-icon">◇</span>
+                        <div>
+                            <h3>Privacy Awareness</h3>
+                            <p>Location access requires permission; village survey information is stored locally in the browser.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 07: IMPACT -->
+        <section class="screen" id="impact" data-screen="6">
+
+            <div class="section-heading">
+                <span class="section-index">06 / OUR IMPACT</span>
+                <span class="section-overline">A VISION BEYOND THE SCREEN</span>
+            </div>
+
+            <div class="impact-layout">
+
+                <div class="impact-heading">
+                    <p class="gold-kicker">THE BIGGER PICTURE</p>
+                    <h2>
+                        Building awareness
+                        <span class="gold-text">for better communities.</span>
+                    </h2>
+                </div>
+
+                <div class="impact-grid">
+
+                    <div class="impact-card">
+                        <span>01</span>
+                        <h3>Awareness</h3>
+                        <p>Encouraging people to understand their environment and community.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <span>02</span>
+                        <h3>Accessibility</h3>
+                        <p>Bringing relevant information into one approachable digital platform.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <span>03</span>
+                        <h3>Participation</h3>
+                        <p>Supporting community observation and local problem identification.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <span>04</span>
+                        <h3>Sustainability</h3>
+                        <p>Promoting the vision of sustainable cities and communities.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 08: LIVE PROJECT -->
+        <section class="screen" id="explore" data-screen="7">
+
+            <div class="section-heading">
+                <span class="section-index">07 / LIVE PLATFORM</span>
+                <span class="section-overline">THE PROJECT IN ACTION</span>
+            </div>
+
+            <div class="explore-layout">
+
+                <div class="explore-copy">
+                    <p class="gold-kicker">READY TO EXPERIENCE ROAMX?</p>
+
+                    <h2>
+                        The vision.
+                        <span class="gold-text">Made interactive.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Explore the actual ROAMX platform and discover
+                        how its different modules work together.
+                    </p>
+
+                    <a class="primary-button explore-button"
+                       href="https://peterparker765890-star.github.io/roamx-live-city/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span>LAUNCH LIVE ROAMX</span>
+                        <span class="button-arrow">↗</span>
+                    </a>
+
+                    <p class="website-address">
+                        peterparker765890-star.github.io/roamx-live-city/
+                    </p>
+                </div>
+
+                <div class="explore-panel">
+                    <div class="panel-topline">
+                        <span class="panel-dot"></span>
+                        <span>ROAMX DIGITAL PLATFORM</span>
+                        <span class="panel-status">LIVE PROJECT</span>
+                    </div>
+
+                    <div class="panel-logo">R</div>
+
+                    <div class="panel-title">Explore a connected vision.</div>
+
+                    <div class="panel-subtitle">
+                        SUSTAINABILITY · COMMUNITY · TECHNOLOGY
+                    </div>
+
+                    <div class="panel-bottom">
+                        <span>ROAMX GOLD EXPERIENCE</span>
+                        <span>2026</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 09: CLOSING -->
+        <section class="screen" id="closing" data-screen="8">
+
+            <div class="closing-content">
+
+                <div class="closing-emblem">
+                    <span>R</span>
+                </div>
+
+                <p class="gold-kicker">THE FUTURE IS A SHARED RESPONSIBILITY</p>
+
+                <h2>
+                    Let's build
+                    <span class="gold-text">better communities.</span>
+                </h2>
+
+                <p class="closing-description">
+                    ROAMX — Connecting information, empowering communities
+                    and inspiring a more sustainable tomorrow.
+                </p>
+
+                <div class="closing-divider"></div>
+
+                <div class="creator-credit">
+                    <span>DESIGNED & DEVELOPED BY</span>
+                    <strong>SABARISH P</strong>
+                    <span>B.TECH INFORMATION TECHNOLOGY · 2026</span>
+                </div>
+
+                <p class="closing-thanks">THANK YOU</p>
+
+            </div>
+
+        </section>
+
+    </main>
 
 
     <!-- PRESENTATION CONTROLS -->
-    <nav class="presentation-controls" id="presentationControls">
+    <footer class="presentation-controls">
 
-        <button id="backBtn" class="control-button">
-            ← BACK
-        </button>
-
-        <div class="slide-indicator">
-            <span id="currentSlide">00</span>
-            <span class="indicator-divider">/</span>
-            <span>05</span>
+        <div class="control-brand">
+            <span class="control-brand-symbol">R</span>
+            <span>ROAMX</span>
         </div>
 
-        <button id="nextBtn" class="control-button">
-            NEXT →
-        </button>
+        <div class="progress-area">
+            <div class="progress-label">
+                <span id="currentSection">WELCOME</span>
+                <span id="screenCounter">01 / 09</span>
+            </div>
 
-        <button
-            id="fullscreenBtn"
-            class="fullscreen-button"
-            title="Toggle fullscreen"
-        >
-            ⛶
-        </button>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
 
-        <button
-            id="waitingBtn"
-            class="control-button exit-button"
-        >
-            EXIT
-        </button>
+        <div class="control-buttons">
+            <button class="nav-button" id="previousButton" type="button" aria-label="Previous section">
+                ←
+            </button>
 
-    </nav>
+            <button class="nav-button next-button" id="nextButton" type="button" aria-label="Next section">
+                →
+            </button>
+
+            <button class="exit-button" id="restartButton" type="button">
+                RESTART
+            </button>
+        </div>
+
+    </footer>
 
 
-    <!-- SYSTEM STATUS -->
-    <div class="system-status" id="systemStatus">
-
-        <span class="status-dot"></span>
-        EXHIBITION MODE ACTIVE
-
+    <!-- KEYBOARD HINT -->
+    <div class="keyboard-hint">
+        <span>←</span>
+        <span>→</span>
+        <span>USE ARROW KEYS TO NAVIGATE</span>
     </div>
-
-
-    <!-- APPLICATION SCRIPT -->
-    <script src="js/app.js"></script>
 
 </body>
 </html>
