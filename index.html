@@ -1,164 +1,293 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080907">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080806">
   <title>ROAMX | NSITE 2K26 — Welcome Experience</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <div class="background-glow"></div>
-  <div class="background-grid"></div>
-  <div class="noise"></div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="grid-overlay"></div>
+  <div class="grain"></div>
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="ROAMX home">
-      <span class="brand-symbol">R</span>
-      <span class="brand-name">ROAMX</span>
+      <span class="brand-icon">R</span>
+      <span>ROAMX</span>
     </a>
 
-    <div class="event-heading">
-      <span class="event-name">NSITE 2K26</span>
-      <span class="event-divider"></span>
-      <span class="event-subtitle">SCIENCE TALENT SEARCH</span>
+    <div class="event">
+      <b>NSITE 2K26</b>
+      <i></i>
+      <span>SCIENCE TALENT SEARCH</span>
     </div>
 
-    <div class="top-actions">
-      <span class="edition-label"><i></i> GOLD EXPERIENCE</span>
-      <button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen">
-        <span class="fullscreen-icon">⛶</span>
-        <span id="fullscreenLabel">FULL SCREEN</span>
-      </button>
+    <div class="controls">
+      <span class="sound-status" id="soundStatus">
+        <i></i>SOUND OFF
+      </span>
+
+      <button class="control-btn" id="soundBtn"
+        aria-label="Toggle sound" title="Toggle sound">♫</button>
+
+      <button class="control-btn" id="fullscreenBtn"
+        aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
     </div>
   </header>
 
-  <main class="main-stage">
-    <section class="welcome-content">
-      <div class="welcome-kicker">
-        <span class="kicker-line"></span>
+  <main class="screen">
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+      <div class="eyebrow">
+        <span></span>
         AN INNOVATION FOR A BETTER TOMORROW
-        <span class="kicker-line"></span>
+        <span></span>
       </div>
 
-      <div class="welcome-title">
-        <span>WELCOME TO THE FUTURE OF</span>
-        <h1>SUSTAINABLE <em>COMMUNITIES.</em></h1>
-      </div>
-
-      <p class="welcome-message">
+      <p class="pre-title">
         WELCOME, RESPECTED JUDGES &amp; VISITORS
       </p>
 
-      <p class="welcome-description">
-        Discover a connected vision for safer, smarter and more sustainable
-        communities. Explore the world of ROAMX.
+      <h1>
+        THE FUTURE OF<br>
+        <em>SUSTAINABLE</em><br>
+        COMMUNITIES.
+      </h1>
+
+      <p class="intro">
+        Discover a connected vision for safer, smarter and more
+        sustainable communities. Explore the world of ROAMX.
       </p>
 
-      <div class="hero-actions">
-        <button class="primary-button" id="beginButton" type="button">
-          <span id="beginLabel">BEGIN THE EXPERIENCE</span>
-          <span class="button-arrow" id="beginArrow">↗</span>
+      <div class="actions">
+        <button class="primary-btn" id="beginBtn">
+          <span id="beginText">BEGIN THE EXPERIENCE</span>
+          <b>↗</b>
         </button>
-        <a class="secondary-button" id="directLaunch" href="https://peterparker765890-star.github.io/roamx-live-city/" target="_blank" rel="noopener noreferrer">
-          OPEN LIVE PROJECT <span>↗</span>
+
+        <a class="secondary-btn"
+          href="https://peterparker765890-star.github.io/roamx-live-city/"
+          target="_blank" rel="noopener">
+          OPEN LIVE PROJECT <b>↗</b>
         </a>
       </div>
 
-      <div class="welcome-status" id="welcomeStatus" aria-live="polite">
-        <span class="status-dot"></span>
-        <span>AWAITING YOUR ARRIVAL · EXPERIENCE READY</span>
+      <div class="ready" id="readyStatus">
+        <i></i>
+        <span>EXPERIENCE READY · AWAITING YOUR ARRIVAL</span>
       </div>
     </section>
 
-    <section class="visual-stage" aria-label="ROAMX floating identity">
-      <div class="stage-aura"></div>
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="orbit orbit-three"></div>
+    <!-- FLOATING ROAMX EMBLEM -->
+    <section class="floating-stage"
+      aria-label="Floating ROAMX identity and feature orbit">
 
-      <div class="orbit-dot dot-one"></div>
-      <div class="orbit-dot dot-two"></div>
-      <div class="orbit-dot dot-three"></div>
+      <div class="stage-glow"></div>
 
-      <div class="floating-emblem">
-        <div class="emblem-ring ring-a"></div>
-        <div class="emblem-ring ring-b"></div>
-        <div class="emblem-inner">
-          <span class="emblem-small">WELCOME TO</span>
-          <div class="emblem-letter">R</div>
-          <div class="emblem-name">ROAM<span>X</span></div>
-          <div class="emblem-rule"></div>
-          <span class="emblem-caption">BEYOND BOUNDARIES</span>
+      <div class="orbit orbit-outer"></div>
+      <div class="orbit orbit-middle"></div>
+      <div class="orbit orbit-inner"></div>
+
+      <div class="orbit-marker marker-one"></div>
+      <div class="orbit-marker marker-two"></div>
+      <div class="orbit-marker marker-three"></div>
+
+      <div class="orbit-card orbit-card-top">
+        <small>THE MISSION</small>
+        <strong>SDG 11</strong>
+        <span>SUSTAINABLE COMMUNITIES</span>
+      </div>
+
+      <div class="orbit-card orbit-card-bottom">
+        <small>THE VISION</small>
+        <strong>INDIA 2047</strong>
+        <span>CONNECTED · RESILIENT · SMART</span>
+      </div>
+
+      <div class="roamx-emblem">
+        <div class="emblem-shine"></div>
+
+        <span class="emblem-overline">WELCOME TO</span>
+
+        <div class="emblem-r">R</div>
+
+        <div class="emblem-word">
+          ROAM<span>X</span>
         </div>
+
+        <div class="emblem-divider"></div>
+
+        <span class="emblem-tagline">BEYOND BOUNDARIES</span>
       </div>
 
-      <div class="side-note note-top">
-        <span class="note-index">01</span>
-        <span>CONNECTED COMMUNITIES</span>
-      </div>
-      <div class="side-note note-bottom">
-        <span class="note-index">11</span>
-        <span>UNITED NATIONS SDG</span>
+      <div class="float-label label-left">
+        <b>01</b>
+        <span>CONNECTED<br>COMMUNITIES</span>
       </div>
 
-      <div class="visual-coordinate">ROAMX / 2026</div>
+      <div class="float-label label-right">
+        <b>11</b>
+        <span>UNITED NATIONS<br>SDG</span>
+      </div>
+
+      <div class="stage-coordinate">ROAMX / 2026</div>
     </section>
 
-    <aside class="welcome-card">
-      <div class="card-topline">
+    <!-- VISION CARD -->
+    <aside class="vision-card">
+      <div class="vision-top">
         <span>THE VISION</span>
-        <span class="card-star">✧</span>
+        <b>✧</b>
       </div>
-      <div class="card-title">BEYOND<br><em>BOUNDARIES.</em></div>
+
+      <h2>
+        BEYOND<br>
+        <em>BOUNDARIES.</em>
+      </h2>
+
       <p>
         Technology with purpose. Intelligence with impact.
-        A better way to understand and improve the places we call home.
+        A better way to understand and improve the places
+        we call home.
       </p>
-      <div class="card-bottom">
-        <span>SDG 11</span>
-        <span>SUSTAINABLE CITIES &amp; COMMUNITIES</span>
+
+      <div class="vision-bottom">
+        <strong>11</strong>
+        <span>
+          SUSTAINABLE CITIES<br>
+          &amp; COMMUNITIES
+        </span>
       </div>
     </aside>
+
   </main>
 
-  <section class="feature-section">
-    <div class="feature-heading">
-      <span class="feature-heading-line"></span>
-      <span>ONE PLATFORM. MULTIPLE POSSIBILITIES.</span>
-      <span class="feature-heading-line"></span>
+  <!-- CONTINUOUS FEATURE SHOWCASE -->
+  <section class="feature-ribbon">
+    <div class="ribbon-heading">
+      <i></i>
+      ONE PLATFORM. MULTIPLE POSSIBILITIES.
+      <i></i>
     </div>
 
     <div class="marquee-window">
-      <div class="marquee-track" id="marqueeTrack">
-        <div class="feature-item"><span>⌖</span><b>LIVE MAP</b><small>LOCATION &amp; NAVIGATION</small></div>
-        <div class="feature-item"><span>◈</span><b>ROAMX AIR</b><small>ENVIRONMENTAL INTELLIGENCE</small></div>
-        <div class="feature-item"><span>◎</span><b>WORLD WATCH</b><small>SDG NEWS &amp; AWARENESS</small></div>
-        <div class="feature-item"><span>✧</span><b>SAFETY CENTRE</b><small>COMMUNITY RESILIENCE</small></div>
-        <div class="feature-item"><span>⌘</span><b>VILLAGE INTELLIGENCE</b><small>LOCAL INSIGHTS &amp; SOLUTIONS</small></div>
-        <div class="feature-item"><span>◇</span><b>POLLUTION WATCH</b><small>CLEANER COMMUNITIES</small></div>
+      <div class="marquee-track">
 
-        <div class="feature-item" aria-hidden="true"><span>⌖</span><b>LIVE MAP</b><small>LOCATION &amp; NAVIGATION</small></div>
-        <div class="feature-item" aria-hidden="true"><span>◈</span><b>ROAMX AIR</b><small>ENVIRONMENTAL INTELLIGENCE</small></div>
-        <div class="feature-item" aria-hidden="true"><span>◎</span><b>WORLD WATCH</b><small>SDG NEWS &amp; AWARENESS</small></div>
-        <div class="feature-item" aria-hidden="true"><span>✧</span><b>SAFETY CENTRE</b><small>COMMUNITY RESILIENCE</small></div>
-        <div class="feature-item" aria-hidden="true"><span>⌘</span><b>VILLAGE INTELLIGENCE</b><small>LOCAL INSIGHTS &amp; SOLUTIONS</small></div>
-        <div class="feature-item" aria-hidden="true"><span>◇</span><b>POLLUTION WATCH</b><small>CLEANER COMMUNITIES</small></div>
+        <div class="feature">
+          <span>⌖</span>
+          <div>
+            <b>LIVE MAP</b>
+            <small>LOCATION &amp; NAVIGATION</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>◈</span>
+          <div>
+            <b>ROAMX AIR</b>
+            <small>ENVIRONMENTAL INTELLIGENCE</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>◎</span>
+          <div>
+            <b>WORLD WATCH</b>
+            <small>SDG NEWS &amp; AWARENESS</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>✧</span>
+          <div>
+            <b>SAFETY CENTRE</b>
+            <small>COMMUNITY RESILIENCE</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>⌘</span>
+          <div>
+            <b>VILLAGE INTELLIGENCE</b>
+            <small>LOCAL INSIGHTS &amp; SOLUTIONS</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span>◇</span>
+          <div>
+            <b>POLLUTION WATCH</b>
+            <small>CLEANER COMMUNITIES</small>
+          </div>
+        </div>
+
+        <!-- Duplicate set for seamless marquee -->
+        <div class="feature" aria-hidden="true">
+          <span>⌖</span>
+          <div>
+            <b>LIVE MAP</b>
+            <small>LOCATION &amp; NAVIGATION</small>
+          </div>
+        </div>
+
+        <div class="feature" aria-hidden="true">
+          <span>◈</span>
+          <div>
+            <b>ROAMX AIR</b>
+            <small>ENVIRONMENTAL INTELLIGENCE</small>
+          </div>
+        </div>
+
+        <div class="feature" aria-hidden="true">
+          <span>◎</span>
+          <div>
+            <b>WORLD WATCH</b>
+            <small>SDG NEWS &amp; AWARENESS</small>
+          </div>
+        </div>
+
+        <div class="feature" aria-hidden="true">
+          <span>✧</span>
+          <div>
+            <b>SAFETY CENTRE</b>
+            <small>COMMUNITY RESILIENCE</small>
+          </div>
+        </div>
+
+        <div class="feature" aria-hidden="true">
+          <span>⌘</span>
+          <div>
+            <b>VILLAGE INTELLIGENCE</b>
+            <small>LOCAL INSIGHTS &amp; SOLUTIONS</small>
+          </div>
+        </div>
+
+        <div class="feature" aria-hidden="true">
+          <span>◇</span>
+          <div>
+            <b>POLLUTION WATCH</b>
+            <small>CLEANER COMMUNITIES</small>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="footer-credit">
-      ROAMX <span>·</span> DESIGNED &amp; DEVELOPED BY SABARISH P
-    </div>
-    <div class="footer-center">REIMAGINING SUSTAINABLE LIVING</div>
-    <div class="footer-right">B.TECH IT <span>·</span> 2026</div>
+  <footer>
+    <span>ROAMX <i>·</i> DESIGNED &amp; DEVELOPED BY SABARISH P</span>
+    <span class="footer-mid">REIMAGINING SUSTAINABLE LIVING</span>
+    <span>B.TECH IT <i>·</i> 2026</span>
   </footer>
 
   <script src="js/app.js"></script>
